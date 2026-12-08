@@ -4446,7 +4446,7 @@ jobs:
       needs.detect-changes.outputs.core == 'true' ||
       needs.detect-changes.outputs.embed == 'true' ||
       needs.detect-changes.outputs.ci == 'true')
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows]
     timeout-minutes: 30
     env:
       HINDSIGHT_API_LLM_PROVIDER: vertexai
