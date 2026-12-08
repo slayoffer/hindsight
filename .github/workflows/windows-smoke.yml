@@ -18,7 +18,7 @@ jobs:
   windows-client-smoke:
     # Don't run on forks: the job needs the org's Vertex AI credentials.
     if: github.repository == 'vectorize-io/hindsight'
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows]
     timeout-minutes: 45
     env:
       HINDSIGHT_API_LLM_PROVIDER: vertexai
