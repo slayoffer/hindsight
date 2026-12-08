@@ -13,7 +13,7 @@ jobs:
     concurrency:
       group: star-history
       cancel-in-progress: false
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     steps:
       - uses: actions/checkout@v4
       - uses: nicoloboschi/gh-stars@v1
