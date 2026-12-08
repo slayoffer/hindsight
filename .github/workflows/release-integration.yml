@@ -7,7 +7,7 @@ on:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     permissions:
       id-token: write  # for PyPI trusted publishing + build-provenance attestations
       attestations: write  # for actions/attest-build-provenance (Obsidian assets)

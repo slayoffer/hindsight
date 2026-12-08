@@ -7,7 +7,7 @@ on:
 
 jobs:
   release-python-packages:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     environment: pypi
     permissions:
       id-token: write
@@ -134,7 +134,7 @@ jobs:
         retention-days: 1
 
   release-typescript-client:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     environment: npm
 
     steps:
@@ -183,7 +183,7 @@ jobs:
         retention-days: 1
 
   release-hindsight-all-npm:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     environment: npm
 
     steps:
@@ -232,7 +232,7 @@ jobs:
         retention-days: 1
 
   release-control-plane:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     environment: npm
 
     steps:
@@ -375,7 +375,7 @@ jobs:
 
   release-docker-images:
     name: Release Docker (${{ matrix.image_name }}${{ matrix.tag_suffix }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     permissions:
       contents: read
       packages: write
@@ -514,7 +514,7 @@ jobs:
           --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
   release-helm-chart:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     permissions:
       contents: read
       packages: write
@@ -547,7 +547,7 @@ jobs:
         retention-days: 1
 
   create-github-release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, slayoffer-ci]
     needs: [release-python-packages, release-typescript-client, release-hindsight-all-npm, release-control-plane, release-rust-cli, release-docker-images, release-helm-chart]
     permissions:
       contents: write
